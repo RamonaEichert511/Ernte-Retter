@@ -197,3 +197,8 @@ Projektvorstellung: 21. Oktober 2026
   - fix chat löschen 
   - fix inaktivität prüfen 
   - Präsentations Wording 
+
+
+#### *7.Dezember*
+  - AWS neu angesetzt für neue Zusammenführung vorbereitet, nun ein reines Privates Projekt.
+  - 
