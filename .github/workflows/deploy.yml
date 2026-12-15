@@ -6,7 +6,7 @@ on:
       - main
 
 permissions:
-  id-token: write   # nötig für die AWS-Anmeldung per OIDC
+  id-token: write   # nötig für die AWS-Anmeldung per OIDC (später)
   contents: read
 
 jobs:
@@ -56,6 +56,7 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
             set -e
+            [ -d ~/Ernte-Retter ] || git clone https://github.com/RamonaEichert511/Ernte-Retter.git ~/Ernte-Retter
             cd ~/Ernte-Retter
 
             # 1. Neuesten Code aus Git ziehen
@@ -86,9 +87,8 @@ jobs:
             chmod 600 .env.new
             mv .env.new .env
 
-            # 3. Nur Backend und Frontend neu bauen und starten (Datenbank bleibt sicher unberührt)
-            docker compose build backend frontend
-            docker compose up -d --no-deps backend frontend
+            # 3. Docker-Container neu erzeugen und im Hintergrund starten
+            docker compose up -d --build --force-recreate
 
             # 4. Healthcheck direkt im Backend-Container
             echo "Warte darauf, dass das Backend im Container bereit ist..."
@@ -110,13 +110,17 @@ jobs:
             docker compose logs --tail=15 db
             exit 1
 
+      # Die beiden AWS-Schritte laufen erst, wenn die Variablen im Repository
+      # gesetzt sind (nach dem Einrichten von CloudFront und der OIDC-Rolle).
       - name: AWS-Anmeldung per OIDC
+        if: ${{ vars.AWS_ROLE_ARN != '' && vars.CLOUDFRONT_DISTRIBUTION_ID != '' }}
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
-          aws-region: eu-central-1
+          aws-region: eu-north-1
 
       - name: CloudFront-Cache invalidieren
+        if: ${{ vars.AWS_ROLE_ARN != '' && vars.CLOUDFRONT_DISTRIBUTION_ID != '' }}
         run: >
           aws cloudfront create-invalidation
           --distribution-id ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
