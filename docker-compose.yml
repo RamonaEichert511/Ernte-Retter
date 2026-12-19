@@ -24,6 +24,8 @@ services:
     build: ./frontend
     env_file:
       - .env
+    environment:
+      NGINX_ENVSUBST_FILTER: "^ORIGIN_VERIFY_SECRET$"
     ports:
       - "80:80"
     depends_on:
