@@ -69,6 +69,7 @@ jobs:
             FRONTEND_URL=${{ secrets.FRONTEND_URL }}
             MAIL_FROM=${{ secrets.MAIL_FROM }}
             AWS_REGION=${{ secrets.AWS_REGION }}
+            ORIGIN_VERIFY_SECRET=${{ secrets.ORIGIN_VERIFY_SECRET }}
             POSTGRES_USER=${{ secrets.POSTGRES_USER }}
             POSTGRES_PASSWORD=${{ secrets.POSTGRES_PASSWORD }}
             POSTGRES_DB=${{ secrets.POSTGRES_DB }}
