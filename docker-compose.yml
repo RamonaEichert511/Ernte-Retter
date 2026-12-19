@@ -15,7 +15,7 @@ services:
       - .env
     environment:
       - MAIL_FROM=info@ernteretter.de
-      - AWS_REGION=eu-central-1
+      - AWS_REGION=eu-north-1
     depends_on:
       - db
     restart: always
