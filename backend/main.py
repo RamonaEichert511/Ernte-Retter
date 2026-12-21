@@ -71,8 +71,11 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Ernte-Retter API", lifespan=lifespan)
-
+app = FastAPI(
+    title="Ernte-Retter API",
+    lifespan=lifespan,
+    root_path="/api",
+)
 origins = [
     o.strip()
     for o in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")
